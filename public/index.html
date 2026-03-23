@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alice's E-Commerce — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f0f1a;
+  --surface: #1a1a2e;
+  --surface2: #16213e;
+  --accent: #e94560;
+  --accent2: #0f3460;
+  --text: #eaeaea;
+  --muted: #888;
+  --border: rgba(255,255,255,0.08);
+  --success: #00b894;
+  --error: #e94560;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 20%, rgba(233,69,96,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 80%, rgba(15,52,96,0.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 420px;
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Brand ── */
+.brand {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.brand-logo {
+  width: 48px; height: 48px;
+  background: var(--accent);
+  border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 24px rgba(233,69,96,0.3);
+}
+
+.brand-logo svg { width: 24px; height: 24px; fill: white; }
+
+.brand h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.brand p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+/* ── Card ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.card-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+/* ── Fields ── */
+.field { margin-bottom: 18px; }
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.field input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(233,69,96,0.12);
+}
+
+.field input::placeholder { color: rgba(255,255,255,0.18); }
+
+/* ── Checkbox ── */
+.check-row {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 22px;
+}
+
+.check-row input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+.check-row span { font-size: 13px; color: var(--muted); }
+
+/* ── Button ── */
+.btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 6px 20px rgba(233,69,96,0.3);
+}
+
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(233,69,96,0.4); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  margin-top: 10px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+}
+
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+/* ── Alert ── */
+.alert {
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+.alert-error   { background: rgba(233,69,96,0.1);  border: 1px solid rgba(233,69,96,0.25);  color: #ff8099; }
+.alert-success { background: rgba(0,184,148,0.1);  border: 1px solid rgba(0,184,148,0.25);  color: #00d4aa; }
+.alert-info    { background: rgba(15,52,96,0.3);   border: 1px solid rgba(255,255,255,0.1); color: #7ab3e0; }
+
+/* ── OTP input ── */
+.otp-wrap { margin-bottom: 24px; }
+.otp-wrap label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.otp-wrap input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.otp-wrap input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(233,69,96,0.12);
+}
+
+/* ── Result screens ── */
+.result { text-align: center; padding: 12px 0; }
+
+.result-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes popIn { from { transform:scale(0); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+.result-icon.success { background: rgba(0,184,148,0.15); border: 2px solid var(--success); }
+.result-icon.fail    { background: rgba(233,69,96,0.15);  border: 2px solid var(--error); }
+
+.result-icon svg { width: 28px; height: 28px; }
+
+.result h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.result p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
+
+.result .msg-box {
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.msg-box.success { background: rgba(0,184,148,0.1); border: 1px solid rgba(0,184,148,0.3); color: #00d4aa; }
+.msg-box.fail    { background: rgba(233,69,96,0.1);  border: 1px solid rgba(233,69,96,0.3);  color: #ff8099; }
+
+/* ── Email chip ── */
+.chip {
+  display: inline-block;
+  background: rgba(233,69,96,0.1);
+  border: 1px solid rgba(233,69,96,0.25);
+  color: #ff8099;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── Spinner ── */
+.spinner {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle; margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Screens ── */
+.screen { display: none; }
+.screen.active { display: block; animation: fadeUp 0.4s ease both; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="brand-logo">
+      <svg viewBox="0 0 24 24"><path d="M20 7H4C2.9 7 2 7.9 2 9v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm0 2l-8 5-8-5h16zm0 10H4V11l8 5 8-5v8zM4 3h16v2H4z"/></svg>
+    </div>
+    <h1>Alice's E-Commerce</h1>
+    <p>Secure Trading Platform</p>
+  </div>
+
+  <div class="card">
+
+    <!-- ── SCREEN 1: Login ── -->
+    <div class="screen active" id="s-login">
+      <div class="card-title">Sign in</div>
+      <div class="card-sub">Enter your credentials to continue.</div>
+      <div id="login-alert"></div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="inp-email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="inp-pass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="remember">
+        <span>Remember my email</span>
+      </div>
+      <button class="btn btn-primary" id="btn-login" onclick="doLogin()">Login</button>
+    </div>
+
+    <!-- ── SCREEN 2: Verify code ── -->
+    <div class="screen" id="s-verify">
+      <div class="card-title">Check your email</div>
+      <div class="card-sub" id="verify-sub">We have sent a 6-digit secret code to your email. Please check your email and insert the code below.</div>
+      <div id="verify-alert"></div>
+      <div class="otp-wrap">
+        <label>Two Factor Authentication Code</label>
+        <input type="text" id="inp-code" placeholder="000000" maxlength="6" inputmode="numeric">
+      </div>
+      <button class="btn btn-primary" id="btn-verify" onclick="doVerify()">Verify Code</button>
+      <button class="btn btn-ghost" onclick="goBack()">← Back to login</button>
+    </div>
+
+    <!-- ── SCREEN 3: Success ── -->
+    <div class="screen" id="s-success">
+      <div class="result">
+        <div class="result-icon success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h2>Login Successful!</h2>
+        <div class="msg-box success">
+          You have entered the 2FA secret code correctly. Login Successful!
+        </div>
+        <button class="btn btn-primary" onclick="doLogout()">Go to Dashboard</button>
+      </div>
+    </div>
+
+    <!-- ── SCREEN 4: Failure ── -->
+    <div class="screen" id="s-fail">
+      <div class="result">
+        <div class="result-icon fail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e94560" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </div>
+        <h2>Login Failed!</h2>
+        <div class="msg-box fail">
+          You have entered the Wrong 2FA secret code. Login Failed!
+        </div>
+        <button class="btn btn-primary" onclick="tryAgain()">Try Again</button>
+        <button class="btn btn-ghost" onclick="doLogout()">← Back to Login</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── Helpers ───────────────────────────────────
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function alert_(container, type, msg) {
+  const el = document.getElementById(container);
+  if (!msg) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+}
+
+function setBtn(id, loading, text) {
+  const b = document.getElementById(id);
+  b.disabled = loading;
+  b.innerHTML = loading ? `<span class="spinner"></span>${text}` : text;
+}
+
+// ── Saved email ───────────────────────────────
+window.addEventListener('load', () => {
+  const saved = localStorage.getItem('mfa_email');
+  if (saved) {
+    document.getElementById('inp-email').value = saved;
+    document.getElementById('remember').checked = true;
+  }
+  document.getElementById('inp-code').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doVerify();
+  });
+  document.getElementById('inp-pass').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+});
+
+// ── Step 1: Login ─────────────────────────────
+async function doLogin() {
+  const email    = document.getElementById('inp-email').value.trim();
+  const password = document.getElementById('inp-pass').value;
+  const remember = document.getElementById('remember').checked;
+
+  if (!email || !password) {
+    alert_('login-alert', 'error', 'Please enter your email and password.');
+    return;
+  }
+
+  setBtn('btn-login', true, 'Sending code…');
+
+  try {
+    const res  = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+
+    if (!data.success) {
+      alert_('login-alert', 'error', data.message);
+      return;
+    }
+
+    if (remember) localStorage.setItem('mfa_email', email);
+    else localStorage.removeItem('mfa_email');
+
+    // Dev fallback — if email failed, show the code
+    if (data.devCode) {
+      document.getElementById('verify-sub').innerHTML =
+        `<strong style="color:#ff8099">⚠ Email not configured.</strong> Your dev code is: <strong style="color:#e8c96a;font-size:18px;letter-spacing:4px">${data.devCode}</strong>`;
+    } else {
+      document.getElementById('verify-sub').innerHTML =
+        `We have sent a secret code to your email.<br>Please check your email and insert the code in the following input field.`;
+    }
+
+    alert_('login-alert', '', '');
+    show('s-verify');
+    document.getElementById('inp-code').focus();
+
+  } catch (e) {
+    alert_('login-alert', 'error', 'Network error. Is the server running?');
+  } finally {
+    setBtn('btn-login', false, 'Login');
+  }
+}
+
+// ── Step 2: Verify ────────────────────────────
+async function doVerify() {
+  const code = document.getElementById('inp-code').value.trim();
+
+  if (code.length < 6) {
+    alert_('verify-alert', 'error', 'Please enter the full 6-digit code.');
+    return;
+  }
+
+  setBtn('btn-verify', true, 'Verifying…');
+
+  try {
+    const res  = await fetch('/api/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code }),
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      show('s-success');
+    } else {
+      show('s-fail');
+    }
+
+  } catch (e) {
+    alert_('verify-alert', 'error', 'Network error. Is the server running?');
+  } finally {
+    setBtn('btn-verify', false, 'Verify Code');
+  }
+}
+
+// ── Navigation ────────────────────────────────
+function goBack() {
+  alert_('verify-alert', '', '');
+  document.getElementById('inp-code').value = '';
+  show('s-login');
+}
+
+function tryAgain() {
+  alert_('verify-alert', '', '');
+  document.getElementById('inp-code').value = '';
+  show('s-verify');
+  document.getElementById('inp-code').focus();
+}
+
+async function doLogout() {
+  await fetch('/api/logout', { method: 'POST' });
+  document.getElementById('inp-pass').value = '';
+  document.getElementById('inp-code').value = '';
+  alert_('login-alert', '', '');
+  show('s-login');
+}
+</script>
+</body>
+</html>
